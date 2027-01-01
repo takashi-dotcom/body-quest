@@ -59,4 +59,29 @@ with sync_playwright() as pw:
  p.locator('#restore').set_input_files(dict(name='bad.json',mimeType='application/json',buffer=b'{}'))
  p.wait_for_timeout(150)
  assert read()==before
+ # Reset workflow: backup and review leave the save unchanged.
+ tap('reset-begin','reset-cancel')
+ assert read()==before
+ tap('reset-begin')
+ with p.expect_download() as dl:tap('reset-backup')
+ before_reset=dl.value.path().read_bytes()
+ assert json.loads(before_reset)==before
+ assert read()==before
+ tap('reset-cancel')
+ assert read()==before
+ tap('reset-begin')
+ with p.expect_download():tap('reset-backup')
+ p.evaluate("localStorage.setItem('bodyquest-test-other-app','untouched')")
+ tap('reset-confirm')
+ fresh=read()
+ assert fresh['player']['xp']==0 and fresh['journal']==[] and fresh['progress']['active'] is None
+ assert p.evaluate("localStorage.getItem('bodyquest-test-other-app')")=='untouched'
+ reload()
+ assert read()==fresh
+ tap('go settings')
+ p.locator('#restore').set_input_files(dict(name='before-reset.json',mimeType='application/json',buffer=before_reset))
+ p.wait_for_selector('text=復元しました',timeout=3000)
+ restored=read()
+ for key in ['player','journal','progress','settings']:assert restored[key]==before[key]
+ p.evaluate("localStorage.removeItem('bodyquest-test-other-app')")
  print('PASS',read()['progress'])

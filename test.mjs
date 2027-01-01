@@ -69,3 +69,95 @@ tap('retry','auto')
 await new Promise(resolve=>setTimeout(resolve,1600))
 assert.equal(active().result.outcome,'clear')
 console.log('PASS restore, single-category runs, draw, auto')
+
+// Reset regression: exercise the same dispatcher and storage writer as the UI.
+let downloadBlocked=false,downloads=[],blobs=new Map(),urlSeq=0
+globalThis.document.body={appendChild(){}}
+globalThis.document.createElement=tag=>{
+ assert.equal(tag,'a')
+ return {remove(){},click(){
+  if(downloadBlocked)throw Error('download blocked')
+  downloads.push({filename:this.download,blob:blobs.get(this.href)})
+ }}
+}
+URL.createObjectURL=blob=>{const u='blob:test-'+(++urlSeq);blobs.set(u,blob);return u}
+URL.revokeObjectURL=u=>blobs.delete(u)
+const originalTimeout=globalThis.setTimeout
+globalThis.setTimeout=(fn,ms,...args)=>{const t=originalTimeout(fn,ms,...args);if(ms===30000)t.unref();return t}
+const otherKey='another-app-save',otherValue='untouched'
+const otherStorage=new Map([[otherKey,otherValue]])
+localStorage.getItem=k=>k==='bodyquest.save.v1'?db:otherStorage.get(k)??null
+localStorage.setItem=(k,v)=>{if(blocked)throw Error('storage blocked');if(k==='bodyquest.save.v1')db=v;else otherStorage.set(k,v)}
+globalThis.confirm=()=>true
+tap('go settings')
+const fullSave=db
+assert(root.innerHTML.includes('Ver.0.1.1'))
+assert(root.innerHTML.includes('セーブデータを初期化する'))
+tap('reset-confirm') // direct command must not bypass review or backup
+assert.equal(db,fullSave)
+tap('reset-begin')
+assert(root.innerHTML.includes('1 / 2'))
+tap('reset-confirm')
+assert.equal(db,fullSave)
+assert.equal(downloads.length,0)
+tap('reset-cancel')
+assert.equal(db,fullSave)
+tap('reset-begin')
+downloadBlocked=true;console.warn=()=>{};tap('reset-backup');console.warn=warn;downloadBlocked=false
+assert(root.innerHTML.includes('保存を開始できませんでした'))
+assert(root.innerHTML.includes('1 / 2'))
+tap('reset-confirm')
+assert.equal(db,fullSave)
+tap('reset-backup')
+assert(root.innerHTML.includes('2 / 2'))
+assert.match(downloads.at(-1).filename,/^bodyquest-before-reset-.*\.json$/)
+assert.equal(await downloads.at(-1).blob.text(),fullSave)
+assert.equal(db,fullSave)
+globalThis.confirm=()=>false
+tap('reset-confirm')
+assert.equal(db,fullSave)
+tap('reset-cancel')
+assert.equal(db,fullSave)
+globalThis.confirm=()=>true
+tap('reset-begin','reset-backup','go home','go settings','reset-confirm')
+assert.equal(db,fullSave)
+tap('reset-begin','reset-backup')
+const otherTab=await boot()
+otherTab.act('motion')
+const newer=db
+app.act('reset-confirm')
+assert.equal(db,newer)
+assert(root.innerHTML.includes('何も初期化していません'))
+app=await boot();tap('go settings','reset-begin','reset-backup')
+blocked=true;console.warn=()=>{};app.act('reset-confirm');console.warn=warn;blocked=false
+assert(root.innerHTML.includes('保存できません'))
+assert.equal(db,newer)
+tap('reset-begin','reset-backup')
+const resetBackup=downloads.at(-1).blob
+assert.equal(await resetBackup.text(),newer)
+tap('reset-confirm')
+assert(root.innerHTML.includes('セーブデータを初期化しました'))
+const fresh=data()
+assert.equal(fresh.revision,JSON.parse(newer).revision+1)
+assert.deepEqual([fresh.player.xp,fresh.player.gold,fresh.player.seals,fresh.player.sp],[0,0,0,0])
+assert.equal(fresh.player.name,'旅人')
+assert.deepEqual(Object.values(fresh.player.stats),[10,10,10,10,10,10])
+assert.deepEqual(fresh.player.inventory,{trail_blade:1,linen_coat:1,dew:2})
+assert.deepEqual(fresh.player.equipment,{weapon:'trail_blade',armor:'linen_coat',accessory:null})
+assert.deepEqual(fresh.player.skills,['spark','mend'])
+assert.deepEqual(fresh.journal,[])
+assert.deepEqual(fresh.progress,{tutorialSeen:false,clearedNodeIds:[],clearedAreaIds:[],repeatCount:0,active:null})
+assert.deepEqual(fresh.settings,{autoBattle:false,reducedMotion:false})
+assert.equal(otherStorage.get(otherKey),otherValue)
+app=await boot()
+assert.equal(app.get().player.xp,0)
+globalThis.confirm=q=>!q.includes('先に保存')
+await app.restore(resetBackup)
+const normalize=x=>{const y=structuredClone(x);delete y.revision;delete y.updatedAt;return y}
+assert.deepEqual(normalize(data()),normalize(JSON.parse(newer)))
+// A start/reload without an explicit reset never deletes the existing save.
+const restored=db
+app=await boot()
+assert.equal(db,restored)
+assert.equal(otherStorage.get(otherKey),otherValue)
+console.log('PASS reset review, download failure, backup bytes, cancellations, stale tab, storage failure, all initial fields, reload, restore, other-app storage')

@@ -5,6 +5,7 @@ const key=D.storage.key,K=D.combat.skills, find=(arr,id)=>arr.find(x=>x.id===id)
 function initial(){return clone({schemaVersion:1,designVersion:D.designVersion,revision:0,updatedAt:new Date().toISOString(),player:{name:'旅人',xp:0,gold:0,seals:0,sp:0,stats:Object.fromEntries(D.growth.stats.map(k=>[k,10])),inventory:D.player.startItems,equipment:D.player.startEquipment,skills:D.player.startSkills},journal:[],progress:{tutorialSeen:false,clearedNodeIds:[],clearedAreaIds:[],repeatCount:0,active:null},settings:{autoBattle:false,reducedMotion:false}})}
 const lv=x=>x<280?D.growth.thresholds.filter(y=>y<=x).length:Math.min(50,5+floor((x-280)/100))
 let s,p,g,a,b,m,l,hp,mp,atk,def,raw,page='home',msg='',timer,auto=false,filter='',broken=false
+let resetStage=0,resetExpected=null,resetFilename=''
 function bind(){
  p=s.player;g=s.progress;a=g.active;b=a?.battle;m=find(M,a?.enemyId);l=lv(p.xp)
  hp=100+6*(l-1);mp=30+2*(l-1)
@@ -127,6 +128,7 @@ function validate(x){
  check(u.seals+r.clearedNodeIds.length+r.repeatCount+(t&&t.type!=='practice'&&t.result?.outcome!=='clear'?1:0)===floor(u.xp/40))
 }
 function save(before){
+ let saved=false
  try{
  s.revision++;s.updatedAt=new Date().toISOString()
  validate(s)
@@ -138,12 +140,58 @@ function save(before){
  }
  if(new Blob([str]).size>1e6)throw Error('容量')
  if(localStorage.getItem(key)!==raw)throw Error('更新')
- localStorage.setItem(key,str);raw=str
+ localStorage.setItem(key,str);raw=str;saved=true
  }catch(e){console.warn(e);s=before;auto=false;msg='保存できません。別画面の更新や空き容量を確認して再読込してください。'}
  bind();render()
+ return saved
 }
-function backup(){
- let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([raw||JSON.stringify(s)],{type:'application/json'}));link.download='bodyquest-'+date()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+function backup(filename='bodyquest-'+date()+'.json'){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([raw??JSON.stringify(s)],{type:'application/json'}))
+ link.href=url;link.download=filename;link.hidden=true
+ try{
+ document.body.appendChild(link);link.click()
+ }finally{
+ link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }
+ return filename
+}
+function clearReset(){resetStage=0;resetExpected=null;resetFilename=''}
+function resetCurrent(){
+ try{return raw===resetExpected&&localStorage.getItem(key)===resetExpected}catch{return false}
+}
+function resetStale(){
+ clearReset();msg='セーブの状態が変わったか、読み取れませんでした。再読み込みしてからやり直してください。何も初期化していません。';render()
+}
+function resetAction(op){
+ if(page!=='settings'||broken)return
+ if(op==='reset-begin'){
+ clearReset();resetExpected=raw
+ if(!resetCurrent())return resetStale()
+ resetStage=1
+ }else if(op==='reset-cancel'){
+ clearReset();msg='初期化をキャンセルしました。セーブはそのままです。'
+ }else if(op==='reset-backup'){
+ if(resetStage!==1&&resetStage!==2)return
+ if(!resetCurrent())return resetStale()
+ try{
+ resetFilename=backup('bodyquest-before-reset-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json')
+ resetStage=2
+ }catch(e){
+ console.warn(e);resetStage=1;resetFilename='';msg='バックアップの保存を開始できませんでした。セーブはそのままです。'
+ }
+ }else if(op==='reset-confirm'){
+ if(resetStage!==2||!resetFilename)return
+ if(!resetCurrent())return resetStale()
+ if(!confirm('バックアップが端末に保存されたことを確認しましたか？ OKを押すと、現在の旅人・行動記録・装備・冒険の進行・設定を初期化します。'))return
+ if(!resetCurrent())return resetStale()
+ const before=clone(s)
+ s=initial();s.revision=before.revision
+ clearReset();auto=false;filter='';page='home'
+ msg='セーブデータを初期化しました。新しい冒険の始まりです！'
+ if(!save(before)){page='settings';render()}
+ scrollTo(0,0);return
+ }
+ render();scrollTo(0,0)
 }
 async function restore(file){
  if(!file)return
@@ -200,9 +248,16 @@ function gear(){
  card('<h2>道具屋</h2>'+I.filter(i=>i.price).map(i=>btn(i.name+'　'+i.price+' G'+(i.atk!=null?'　攻'+i.atk+' 防'+i.def:''),'buy '+i.id,locked||p.gold<i.price||p.inventory[i.id]>=(i.atk!=null?1:99))).join(''))
 }
 const filesUI='<p>バックアップは個人の記録を含みます。端末内で大切に保管してください。ブラウザのデータ消去で記録が消える場合があります。</p>'+btn('バックアップを保存','export')+'<label>ファイルから復元<input type=file id="restore" accept=".json"></label>'
+function resetUI(){
+ if(!resetStage)return '<section class="reset-panel"><h2>セーブデータの初期化</h2><p>このゲームの記録を消して、最初から遊べます。</p>'+btn('セーブデータを初期化する','reset-begin',false,'danger')+'</section>'
+ const heading=title('セーブデータの初期化')
+ if(resetStage===1)return heading+'<section class="reset-panel"><h2>1 / 2　初期化するデータの確認</h2>'+row('Lv.'+l+'　'+esc(p.name),p.xp+' EXP')+'<p>行動記録 '+s.journal.length+'件・ゴールド '+p.gold+' G・探索の印 '+p.seals+'個</p><p>名前・育成・持ち物・装備・技・行動記録・冒険の進行・設定がすべて初期状態になります。他のアプリのデータには影響しません。</p><p>まず、現在のセーブを端末にバックアップします。まだ初期化は行いません。</p>'+gold('バックアップを保存して続ける','reset-backup')+btn('キャンセル','reset-cancel')+'</section>'
+ return heading+'<section class="reset-panel"><h2>2 / 2　最終確認</h2><p>バックアップのダウンロードを開始しました。ファイルが保存されたことを確認してください。</p><p class="backup-name">'+esc(resetFilename)+'</p><p>保存したJSONファイルは「ファイルから復元」で読み込めます。ファイルを確認できない場合は、初期化せずにキャンセルしてください。</p>'+btn('バックアップをもう一度保存','reset-backup')+btn('初期化する','reset-confirm',false,'danger')+btn('キャンセル','reset-cancel')+'</section>'
+}
 function settings(){
+ if(resetStage)return resetUI()
  return title('旅の記録・設定')+card('<label>旅人の名前<input id="name" maxlength="40" value="'+esc(p.name)+'"></label>'+btn('名前を保存','rename')+btn('演出軽減 '+(s.settings.reducedMotion?'ON':'OFF'),'motion'))+
- card('端末内保存 ／ Ver.0.1.0'+filesUI)+details('行動の記録（'+s.journal.length+'）',s.journal.map(j=>'<article>'+esc(j.localDay)+'　'+find(Q,j.questId).title+'<br>'+esc(j.note)+(j.fun?' 楽しさ '+j.fun:'')+(j.effort?' 負担 '+j.effort:'')+'</article>').join(''))+'<p>体調を優先し、ゲームのために無理をしないでください。医療判断には使えません。</p>'
+ card('端末内保存 ／ Ver.0.1.1'+filesUI)+details('行動の記録（'+s.journal.length+'）',s.journal.map(j=>'<article>'+esc(j.localDay)+'　'+find(Q,j.questId).title+'<br>'+esc(j.note)+(j.fun?' 楽しさ '+j.fun:'')+(j.effort?' 負担 '+j.effort:'')+'</article>').join(''))+resetUI()+'<p>体調を優先し、ゲームのために無理をしないでください。医療判断には使えません。</p>'
 }
 function render(){
  clearTimeout(timer)
@@ -218,9 +273,12 @@ function render(){
 function act(cmd){
  let [op,id]=cmd.split(' '),before=clone(s),i=item(id)
  msg=''
- if(op==='export')return backup()
+ if(op==='export'){
+ try{return backup()}catch(e){console.warn(e);msg='バックアップを保存できませんでした。';render();if(broken)alert(msg);return}
+ }
+ if(op.startsWith('reset-'))return resetAction(op)
  if(op==='auto'){auto=!auto;return render()}
- if(op==='go'||op==='filter'){auto=false;filter=id&&op==='filter'?id:'';if(op==='go')page=id;scrollTo(0,0);return render()}
+ if(op==='go'||op==='filter'){clearReset();auto=false;filter=id&&op==='filter'?id:'';if(op==='go')page=id;scrollTo(0,0);return render()}
  switch(op){
  case 'seen':g.tutorialSeen=true;break
  case 'record':record(id);break
