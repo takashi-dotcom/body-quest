@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "designVersion": "0.1.0",
+  "quest": {
+    "xp": 20,
+    "gold": 10,
+    "statGain": 1,
+    "maxRewardedPerLocalDay": 2,
+    "maxRewardedPerQuestPerLocalDay": 1,
+    "unrewardedLoggingAllowed": true
+  },
+  "growth": {
+    "thresholds": [
+      0,
+      40,
+      100,
+      180,
+      280
+    ],
+    "xpPerLevelAfter5": 100,
+    "maxLevel": 50,
+    "statBase": 10,
+    "stats": [
+      "STR",
+      "VIT",
+      "NUT",
+      "REC",
+      "WIS",
+      "EXPLORE"
+    ],
+    "spPerLevel": 1,
+    "sealEveryXp": 40,
+    "continueXpAtMaxLevel": true
+  },
+  "player": {
+    "baseHp": 100,
+    "hpPerLevel": 6,
+    "baseMp": 30,
+    "mpPerLevel": 2,
+    "baseAtk": 15,
+    "atkPerLevel": 2,
+    "baseDef": 8,
+    "defPerLevel": 1,
+    "statPoolDivisor": 4,
+    "startGold": 0,
+    "startSeals": 0,
+    "startItems": {
+      "trail_blade": 1,
+      "linen_coat": 1,
+      "dew": 2
+    },
+    "startEquipment": {
+      "weapon": "trail_blade",
+      "armor": "linen_coat",
+      "accessory": null
+    },
+    "startSkills": [
+      "spark",
+      "mend"
+    ]
+  },
+  "combat": {
+    "varianceMin": 0.9,
+    "varianceMax": 1.1,
+    "guardMultiplier": 0.5,
+    "heavyMultiplier": 1.8,
+    "heavyEveryTurn": 3,
+    "maxTurns": 30,
+    "maxLogLines": 30,
+    "skills": [
+      {
+        "id": "spark",
+        "name": "星火の一撃",
+        "mp": 6,
+        "multiplier": 1.5,
+        "kind": "damage",
+        "stat": "WIS",
+        "bonusDivisor": 5
+      },
+      {
+        "id": "mend",
+        "name": "癒やしの灯",
+        "mp": 8,
+        "healBase": 30,
+        "kind": "heal",
+        "stat": "REC",
+        "bonusDivisor": 3
+      },
+      {
+        "id": "wind",
+        "name": "風切り",
+        "mp": 5,
+        "multiplier": 1.3,
+        "kind": "damage",
+        "stat": "VIT",
+        "bonusDivisor": 3,
+        "unlockSp": 1
+      },
+      {
+        "id": "ward",
+        "name": "守りの光",
+        "mp": 4,
+        "kind": "guard",
+        "stat": "NUT",
+        "bonusDivisor": 5,
+        "baseGuardMultiplier": 0.4,
+        "minimumMultiplier": 0.25,
+        "unlockSp": 1
+      }
+    ]
+  },
+  "explore": {
+    "cost": 1,
+    "regularNodesPerArea": 3,
+    "bossNodesPerArea": 1,
+    "freeTutorial": true,
+    "repeatExpeditionAfterClear": true,
+    "repeatArea": "windwood",
+    "baseClearGold": 5
+  },
+  "loot": {
+    "duplicateEquipmentConversionGold": 10,
+    "maxConsumableStack": 99
+  },
+  "storage": {
+    "schemaVersion": 1,
+    "key": "bodyquest.save.v1",
+    "backupMaxBytes": 1000000,
+    "maxJournalEntries": 2000
+  }
+}

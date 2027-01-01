@@ -1,0 +1,124 @@
+[
+  {
+    "id": "trail_blade",
+    "name": "旅人の剣",
+    "kind": "weapon",
+    "price": 0,
+    "atk": 2,
+    "def": 0,
+    "rarity": "common",
+    "icon": "sword"
+  },
+  {
+    "id": "linen_coat",
+    "name": "旅人の外套",
+    "kind": "armor",
+    "price": 0,
+    "atk": 0,
+    "def": 2,
+    "rarity": "common",
+    "icon": "coat"
+  },
+  {
+    "id": "dew",
+    "name": "生命の雫",
+    "kind": "consumable",
+    "price": 20,
+    "effect": "healHp",
+    "amount": 40,
+    "rarity": "common",
+    "icon": "potion"
+  },
+  {
+    "id": "ether",
+    "name": "星のしずく",
+    "kind": "consumable",
+    "price": 25,
+    "effect": "healMp",
+    "amount": 15,
+    "rarity": "common",
+    "icon": "bottle"
+  },
+  {
+    "id": "iron_blade",
+    "name": "森鉄の剣",
+    "kind": "weapon",
+    "price": 50,
+    "atk": 5,
+    "def": 0,
+    "rarity": "uncommon",
+    "icon": "sword"
+  },
+  {
+    "id": "wind_coat",
+    "name": "風織りの外套",
+    "kind": "armor",
+    "price": 45,
+    "atk": 0,
+    "def": 5,
+    "rarity": "uncommon",
+    "icon": "coat"
+  },
+  {
+    "id": "moon_charm",
+    "name": "月光の護符",
+    "kind": "accessory",
+    "price": 60,
+    "atk": 2,
+    "def": 2,
+    "rarity": "rare",
+    "icon": "charm"
+  },
+  {
+    "id": "sun_blade",
+    "name": "黎明の剣",
+    "kind": "weapon",
+    "price": 95,
+    "atk": 8,
+    "def": 0,
+    "rarity": "rare",
+    "icon": "sword"
+  },
+  {
+    "id": "stone_shield",
+    "name": "守護の紋章",
+    "kind": "accessory",
+    "price": 80,
+    "atk": 0,
+    "def": 4,
+    "rarity": "rare",
+    "icon": "shield"
+  },
+  {
+    "id": "silver_leaf",
+    "name": "銀葉",
+    "kind": "collectible",
+    "price": 0,
+    "rarity": "common",
+    "icon": "leaf"
+  },
+  {
+    "id": "moonstone",
+    "name": "月光石",
+    "kind": "collectible",
+    "price": 0,
+    "rarity": "uncommon",
+    "icon": "gem"
+  },
+  {
+    "id": "dawn_crystal",
+    "name": "黎明の結晶",
+    "kind": "collectible",
+    "price": 0,
+    "rarity": "rare",
+    "icon": "gem"
+  },
+  {
+    "id": "forest_crystal",
+    "name": "翠風の結晶",
+    "kind": "collectible",
+    "price": 0,
+    "rarity": "rare",
+    "icon": "gem"
+  }
+]

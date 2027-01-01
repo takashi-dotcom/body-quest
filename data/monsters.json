@@ -1,0 +1,154 @@
+[
+  {
+    "id": "mossling",
+    "name": "苔の精",
+    "hp": 40,
+    "atk": 9,
+    "def": 3,
+    "gold": 8,
+    "loot": [
+      {
+        "item": "dew",
+        "weight": 25
+      },
+      {
+        "item": null,
+        "weight": 75
+      }
+    ],
+    "boss": false,
+    "pattern": "normal"
+  },
+  {
+    "id": "twigwolf",
+    "name": "枝角の小獣",
+    "hp": 49,
+    "atk": 11,
+    "def": 4,
+    "gold": 10,
+    "loot": [
+      {
+        "item": "silver_leaf",
+        "weight": 30
+      },
+      {
+        "item": null,
+        "weight": 70
+      }
+    ],
+    "boss": false,
+    "pattern": "normal"
+  },
+  {
+    "id": "owlet",
+    "name": "星羽の梟",
+    "hp": 57,
+    "atk": 12,
+    "def": 5,
+    "gold": 12,
+    "loot": [
+      {
+        "item": "ether",
+        "weight": 25
+      },
+      {
+        "item": null,
+        "weight": 75
+      }
+    ],
+    "boss": false,
+    "pattern": "normal"
+  },
+  {
+    "id": "golem",
+    "name": "迷いのゴーレム",
+    "hp": 108,
+    "atk": 15,
+    "def": 8,
+    "gold": 30,
+    "loot": [
+      {
+        "item": "dawn_crystal",
+        "weight": 100
+      }
+    ],
+    "boss": true,
+    "pattern": "telegraphHeavy3"
+  },
+  {
+    "id": "bramble",
+    "name": "茨の番人",
+    "hp": 70,
+    "atk": 14,
+    "def": 6,
+    "gold": 14,
+    "loot": [
+      {
+        "item": "silver_leaf",
+        "weight": 35
+      },
+      {
+        "item": null,
+        "weight": 65
+      }
+    ],
+    "boss": false,
+    "pattern": "normal"
+  },
+  {
+    "id": "mistfox",
+    "name": "霧尾の狐",
+    "hp": 82,
+    "atk": 15,
+    "def": 7,
+    "gold": 16,
+    "loot": [
+      {
+        "item": "moonstone",
+        "weight": 25
+      },
+      {
+        "item": null,
+        "weight": 75
+      }
+    ],
+    "boss": false,
+    "pattern": "normal"
+  },
+  {
+    "id": "barkguard",
+    "name": "樹皮の騎士",
+    "hp": 92,
+    "atk": 17,
+    "def": 9,
+    "gold": 18,
+    "loot": [
+      {
+        "item": "ether",
+        "weight": 30
+      },
+      {
+        "item": null,
+        "weight": 70
+      }
+    ],
+    "boss": false,
+    "pattern": "normal"
+  },
+  {
+    "id": "giant",
+    "name": "停滞の巨人",
+    "hp": 153,
+    "atk": 21,
+    "def": 12,
+    "gold": 45,
+    "loot": [
+      {
+        "item": "forest_crystal",
+        "weight": 100
+      }
+    ],
+    "boss": true,
+    "pattern": "telegraphHeavy3"
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "tube",
+    "category": "strength",
+    "stat": "STR",
+    "title": "旅人の修練",
+    "description": "体調に合った安全なチューブ運動を、自分で選んだ範囲で行った。"
+  },
+  {
+    "id": "body",
+    "category": "strength",
+    "stat": "STR",
+    "title": "武術の心得",
+    "description": "無理のない自重・ダンベル等の筋力運動を楽しんだ。"
+  },
+  {
+    "id": "learn_move",
+    "category": "research",
+    "stat": "WIS",
+    "title": "技の書を読む",
+    "description": "安全な運動方法を調べた、または専門家から学んだ。"
+  },
+  {
+    "id": "walk",
+    "category": "activity",
+    "stat": "VIT",
+    "title": "風の散歩道",
+    "description": "自分に合うペースで散歩や日常の歩行を楽しんだ。"
+  },
+  {
+    "id": "cycle",
+    "category": "activity",
+    "stat": "VIT",
+    "title": "風車の旅",
+    "description": "フィットネスバイクなど、自分に合う活動を楽しんだ。"
+  },
+  {
+    "id": "meal",
+    "category": "food",
+    "stat": "NUT",
+    "title": "冒険者の食卓",
+    "description": "必要な栄養をとることを意識し、食事を楽しんだ。"
+  },
+  {
+    "id": "cook",
+    "category": "food",
+    "stat": "NUT",
+    "title": "料理人の工房",
+    "description": "好みの料理を作る、選ぶ、または食卓を整える工夫をした。"
+  },
+  {
+    "id": "meal_reflect",
+    "category": "food",
+    "stat": "NUT",
+    "title": "味わいの記録",
+    "description": "空腹・満足感・味わいに気づき、必要に応じて食べた。"
+  },
+  {
+    "id": "rest",
+    "category": "recovery",
+    "stat": "REC",
+    "title": "勇者の休息",
+    "description": "疲れや都合に合わせて休養を選んだ。"
+  },
+  {
+    "id": "sleep",
+    "category": "recovery",
+    "stat": "REC",
+    "title": "月明かりの宿",
+    "description": "睡眠や休息を大切にするために生活の予定を工夫した。"
+  },
+  {
+    "id": "change_plan",
+    "category": "recovery",
+    "stat": "REC",
+    "title": "賢明な撤退",
+    "description": "体調や事情に合わせて予定を調整した。"
+  },
+  {
+    "id": "experiment",
+    "category": "research",
+    "stat": "EXPLORE",
+    "title": "未知の戦術",
+    "description": "時間帯・環境・楽しみ方などを試し、合うかを振り返った。"
+  },
+  {
+    "id": "recipe",
+    "category": "research",
+    "stat": "EXPLORE",
+    "title": "新しいレシピ",
+    "description": "新しい食材や料理の工夫を探求した。"
+  },
+  {
+    "id": "environment",
+    "category": "research",
+    "stat": "WIS",
+    "title": "道具の工房",
+    "description": "生活に合った健康習慣の準備や環境づくりを試した。"
+  },
+  {
+    "id": "custom",
+    "category": "research",
+    "stat": "EXPLORE",
+    "title": "自由な冒険",
+    "description": "安全で無理のない、自分で選んだ健康的な工夫を行った。"
+  }
+]

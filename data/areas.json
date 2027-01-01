@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dawnstead",
+    "name": "はじまりの村",
+    "chapter": 1,
+    "unlockAfter": null,
+    "theme": "小さな一歩と選択",
+    "nodes": [
+      {
+        "id": "dawn_gate",
+        "name": "朝露の小径"
+      },
+      {
+        "id": "dawn_ruin",
+        "name": "忘れられた石碑"
+      },
+      {
+        "id": "dawn_hill",
+        "name": "星見の丘"
+      },
+      {
+        "id": "dawn_boss",
+        "name": "迷いの遺跡",
+        "boss": "golem"
+      }
+    ],
+    "monsters": [
+      "mossling",
+      "twigwolf",
+      "owlet"
+    ],
+    "eventPool": "dawn",
+    "bossExtraItem": "iron_blade"
+  },
+  {
+    "id": "windwood",
+    "name": "修練の森",
+    "chapter": 2,
+    "unlockAfter": "dawnstead",
+    "theme": "自分に合う方法を発見する",
+    "nodes": [
+      {
+        "id": "wood_path",
+        "name": "風鳴りの林"
+      },
+      {
+        "id": "wood_lake",
+        "name": "静かな泉"
+      },
+      {
+        "id": "wood_tower",
+        "name": "樹上の塔"
+      },
+      {
+        "id": "wood_boss",
+        "name": "翠風の祭壇",
+        "boss": "giant"
+      }
+    ],
+    "monsters": [
+      "bramble",
+      "mistfox",
+      "barkguard"
+    ],
+    "eventPool": "wood",
+    "bossExtraItem": "moon_charm"
+  }
+]

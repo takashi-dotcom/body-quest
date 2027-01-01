@@ -1,0 +1,154 @@
+{
+  "pools": {
+    "dawn": [
+      {
+        "id": "encounter",
+        "weight": 30
+      },
+      {
+        "id": "dawn_chest",
+        "weight": 25
+      },
+      {
+        "id": "hermit",
+        "weight": 20
+      },
+      {
+        "id": "leaf_find",
+        "weight": 15
+      },
+      {
+        "id": "fork",
+        "weight": 10
+      }
+    ],
+    "wood": [
+      {
+        "id": "encounter",
+        "weight": 30
+      },
+      {
+        "id": "wood_chest",
+        "weight": 25
+      },
+      {
+        "id": "hermit",
+        "weight": 20
+      },
+      {
+        "id": "stone_find",
+        "weight": 15
+      },
+      {
+        "id": "fork",
+        "weight": 10
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "encounter",
+      "type": "battle",
+      "title": "気配がする",
+      "text": "森の精が姿を現した。",
+      "monsterSelection": "uniformArea"
+    },
+    {
+      "id": "dawn_chest",
+      "type": "chest",
+      "title": "古びた宝箱",
+      "text": "小径に忘れられた箱を発見した。",
+      "loot": [
+        {
+          "item": "dew",
+          "weight": 40
+        },
+        {
+          "item": "ether",
+          "weight": 20
+        },
+        {
+          "item": "silver_leaf",
+          "weight": 25
+        },
+        {
+          "item": "wind_coat",
+          "weight": 10
+        },
+        {
+          "item": "moon_charm",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "wood_chest",
+      "type": "chest",
+      "title": "精霊の宝箱",
+      "text": "木の根元から淡い光が漏れている。",
+      "loot": [
+        {
+          "item": "dew",
+          "weight": 30
+        },
+        {
+          "item": "ether",
+          "weight": 25
+        },
+        {
+          "item": "moonstone",
+          "weight": 25
+        },
+        {
+          "item": "wind_coat",
+          "weight": 15
+        },
+        {
+          "item": "sun_blade",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "hermit",
+      "type": "npc",
+      "title": "旅の語り部",
+      "text": "『遠くへ走らなくても、あなたの選んだ一歩には価値がある』",
+      "gold": 8
+    },
+    {
+      "id": "leaf_find",
+      "type": "material",
+      "title": "銀色の葉",
+      "text": "風に運ばれた銀葉が足元に落ちた。",
+      "item": "silver_leaf"
+    },
+    {
+      "id": "stone_find",
+      "type": "material",
+      "title": "月の欠片",
+      "text": "泉のほとりで月光石がきらめく。",
+      "item": "moonstone"
+    },
+    {
+      "id": "fork",
+      "type": "choice",
+      "title": "森の分かれ道",
+      "text": "洞窟と小屋、どちらに寄り道する？",
+      "choices": [
+        {
+          "id": "cave",
+          "label": "洞窟へ",
+          "text": "岩の隙間に小さな月光石を発見した。",
+          "item": "moonstone"
+        },
+        {
+          "id": "cabin",
+          "label": "小屋へ",
+          "text": "住人が旅の無事を願って生命の雫をくれた。",
+          "item": "dew"
+        }
+      ]
+    }
+  ]
+}
